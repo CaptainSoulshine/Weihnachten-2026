@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mellis Weihnachtswunder ✨</title>
+    <script src="https://tailwindcss.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #1e293b, #0f172a);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        h1, h2, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.15);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="p-4 pb-16 flex flex-col items-center">
+
+    <!-- Header -->
+    <header class="max-w-md w-full text-center mt-6 mb-8">
+        <div class="inline-block text-4xl mb-2 floating">✨🎄✨</div>
+        <h1 class="text-3xl sm:text-4xl font-bold text-amber-300 tracking-tight mb-3">
+            Mellis Weihnachtswunder
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Frohe Weihnachten, mein Schatz! Hinter diesen drei Türchen warten kleine Überraschungen auf dich. Löse die Rätsel der Reihe nach, um sie freizuschalten.
+        </p>
+    </header>
+
+    <!-- Hauptcontainer für die 3 Kapitel -->
+    <main class="max-w-md w-full space-y-6">
+
+        <!-- KAPITEL 1: Fine Art Print -->
+        <section id="card-1" class="glass-card rounded-2xl p-6 transition-all duration-500 gold-glow">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Kapitel 1 · Für die Ewigkeit</span>
+                <span id="status-1" class="text-lg">🔒</span>
+            </div>
+            
+            <!-- Rätsel 1 -->
+            <div id="quiz-1">
+                <h2 class="text-xl font-semibold text-white mb-2">Was malt Golda denn am liebsten?</h2>
+                <p class="text-xs text-slate-400 mb-4">Tipp: Es hat ganz viel mit Liebe zu tun ❤️</p>
+                <div class="flex gap-2">
+                    <input type="text" id="input-1" placeholder="Deine Antwort..." 
+                        class="w-full bg-slate-900/70 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                    <button onclick="checkChapter1()" 
+                        class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold px-5 py-3 rounded-xl transition shrink-0">
+                        Öffnen
+                    </button>
+                </div>
+                <p id="error-1" class="text-rose-400 text-xs mt-2 hidden">Fast! Frag mal Golda, was sie immer für uns malt 😉</p>
+            </div>
+
+            <!-- Auflösung 1 -->
+            <div id="reward-1" class="hidden text-center py-2">
+                <div class="text-4xl mb-2">🖼️❤️</div>
+                <h3 class="serif text-2xl font-bold text-amber-300 mb-2">Ein Moment für die Wand</h3>
+                <p class="text-slate-200 text-sm leading-relaxed mb-4">
+                    Genau, ein Herz! Und genau so viel Herz steckt in diesem Geschenk: Ein edler <strong>30×40 Fine Art Print von unserer Golda</strong> im Rahmen – damit du sie immer im Blick hast.
+                </p>
+                <div class="bg-amber-400/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200">
+                    🎁 Du darfst jetzt dein erstes großes Paket auspacken!
+                </div>
+            </div>
+        </section>
+
+        <!-- KAPITEL 2: Büro-Kalender -->
+        <section id="card-2" class="glass-card rounded-2xl p-6 transition-all duration-500 opacity-60 pointer-events-none">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Kapitel 2 · Für deinen Alltag</span>
+                <span id="status-2" class="text-lg">🔒</span>
+            </div>
+
+            <!-- Rätsel 2 -->
+            <div id="quiz-2">
+                <h2 class="text-xl font-semibold text-white mb-4">Was würde dich im Büro jeden Tag aufs Neue begeistern?</h2>
+                <div class="space-y-2.5">
+                    <button onclick="checkChapter2('wrong1')" class="w-full text-left bg-slate-900/60 hover:bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm transition">
+                        🍫 Schokolade im Schreibtisch
+                    </button>
+                    <button onclick="checkChapter2('correct')" class="w-full text-left bg-slate-900/60 hover:bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm transition">
+                        👧 Unsere Tochter
+                    </button>
+                    <button onclick="checkChapter2('wrong2')" class="w-full text-left bg-slate-900/60 hover:bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm transition">
+                        🤳 Ein Bild von mir
+                    </button>
+                </div>
+                <p id="error-2" class="text-rose-400 text-xs mt-3 hidden"></p>
+            </div>
+
+            <!-- Auflösung 2 -->
+            <div id="reward-2" class="hidden text-center py-2">
+                <div class="text-4xl mb-2">📅✨</div>
+                <h3 class="serif text-2xl font-bold text-amber-300 mb-2">365 Tage Golda-Lächeln</h3>
+                <p class="text-slate-200 text-sm leading-relaxed mb-4">
+                    Richtig! Auch wenn Schokolade verlockend klingt: Dein neuer <strong>Büro-Kalender mit den schönsten Bildern von Golda</strong> begleitet dich jetzt durch das ganze Jahr.
+                </p>
+                <div class="bg-amber-400/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200">
+                    🎁 Zeit für Geschenk Nummer 2!
+                </div>
+            </div>
+        </section>
+
+        <!-- KAPITEL 3: Konzert Oldenburg -->
+        <section id="card-3" class="glass-card rounded-2xl p-6 transition-all duration-500 opacity-60 pointer-events-none">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Kapitel 3 · Das große Finale</span>
+                <span id="status-3" class="text-lg">🔒</span>
+            </div>
+
+            <!-- Rätsel 3 (Buchstaben-Puzzle für BEFLÜGELT) -->
+            <div id="quiz-3">
+                <h2 class="text-xl font-semibold text-white mb-2">Zwei Flügel, eine Bühne, Gänsehaut-Garantie …</h2>
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                    Wie heißt das Klavier-Duo, das wir live sehen werden? Tippe die Buchstaben in der richtigen Reihenfolge an (Tipp: Wenn einen Musik abheben lässt, fühlt man sich …):
+                </p>
+
+                <!-- Gewähltes Wort Anzeige -->
+                <div id="word-display" class="bg-slate-950/80 border border-amber-400/40 rounded-xl h-12 flex items-center justify-center text-xl font-bold tracking-widest text-amber-300 mb-4">
+                    _ _ _ _ _ _ _ _ _
+                </div>
+
+                <!-- Buchstaben-Buttons -->
+                <div id="letter-buttons" class="flex flex-wrap justify-center gap-2 mb-4"></div>
+
+                <div class="flex justify-between items-center">
+                    <button onclick="resetWord()" class="text-xs text-slate-400 hover:text-white underline">
+                        ↺ Zurücksetzen
+                    </button>
+                    <span id="error-3" class="text-rose-400 text-xs hidden">Fast! Versuch es nochmal ✨</span>
+                </div>
+            </div>
+
+            <!-- Auflösung 3: Konzertticket + Live-Countdown -->
+            <div id="reward-3" class="hidden text-center py-2">
+                <div class="text-4xl mb-2">🎹🎶🥂</div>
+                <span class="inline-block bg-amber-400 text-slate-950 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-2">
+                    VIP Konzert-Ticket
+                </span>
+                <h3 class="serif text-2xl font-bold text-amber-300 mb-1">BEFLÜGELT</h3>
+                <p class="text-sm font-medium text-white mb-3">Live im Kulturzentrum PFL · Oldenburg</p>
+                
+                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 mb-4 text-left space-y-1.5 text-xs text-slate-300">
+                    <div class="flex justify-between"><span>📅 Datum:</span> <strong class="text-white">Mittwoch, 03. Februar 2027</strong></div>
+                    <div class="flex justify-between"><span>🕖 Beginn:</span> <strong class="text-white">19:00 Uhr</strong></div>
+                    <div class="flex justify-between"><span>📍 Ort:</span> <strong class="text-white">Kulturzentrum PFL, Oldenburg</strong></div>
+                </div>
+
+                <!-- Live Countdown -->
+                <div class="mb-4">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-2">Countdown bis zum ersten Ton</p>
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800">
